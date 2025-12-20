@@ -11,7 +11,7 @@ export default defineConfig({
     },
     plugins: [
         laravel({
-            input: ['resources/sass/app.scss', 'resources/js/app.js', 'resources/js/login.js'],
+            input: ['resources/sass/app.scss', 'resources/js/app.js'],
             refresh: true,
         }),
         vue(),
@@ -25,6 +25,7 @@ export default defineConfig({
         preprocessorOptions: {
             scss: {
                 quietDeps: true, // Silencia advertencias de dependencias (Bootstrap)
+                silenceDeprecations: ['import'],
             },
         },
     },
