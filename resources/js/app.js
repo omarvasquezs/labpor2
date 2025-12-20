@@ -1,4 +1,5 @@
 import './bootstrap';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import * as bootstrap from 'bootstrap';
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
@@ -12,7 +13,15 @@ const app = createApp(App);
 const pinia = createPinia();
 
 // Make bootstrap globally available
+import axios from 'axios';
+
 window.bootstrap = bootstrap;
+
+// Restore token
+const token = localStorage.getItem('token');
+if (token) {
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+}
 
 app.use(pinia);
 app.use(router);
