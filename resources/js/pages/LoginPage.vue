@@ -51,6 +51,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
+import { useUIStore } from '@/stores/ui';
 
 const router = useRouter();
 const email = ref('');
@@ -60,20 +61,11 @@ const isLoading = ref(false);
 const showPassword = ref(false);
 
 const handleLogin = async () => {
-  isLoading.value = true;
+  const uiStore = useUIStore();
+  uiStore.startLoading();
   errorMessage.value = '';
 
   try {
-    // In a real app, this would be an API call
-    // await new Promise(resolve => setTimeout(resolve, 1000));
-
-    // For demo purposes:
-    // if (email.value === 'admin@labpor.com' && password.value === 'password') {
-    //   router.push('/dashboard');
-    // } else {
-    //    errorMessage.value = 'Credenciales inválidas';
-    // }
-
     const response = await axios.post('/api/login', {
       email: email.value,
       password: password.value
@@ -98,7 +90,7 @@ const handleLogin = async () => {
     }
     console.error(error);
   } finally {
-    isLoading.value = false;
+    uiStore.stopLoading();
   }
 };
 </script>

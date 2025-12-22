@@ -114,12 +114,15 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
+import { useUIStore } from '@/stores/ui';
 
 const showNotifications = ref(false);
 const showUserMenu = ref(false);
 const router = useRouter();
 
 const handleLogout = async () => {
+  const uiStore = useUIStore();
+  uiStore.startLoading();
   try {
     await axios.post('/api/logout');
   } catch (error) {
@@ -129,6 +132,10 @@ const handleLogout = async () => {
     localStorage.removeItem('user');
     delete axios.defaults.headers.common['Authorization'];
     router.push('/login');
+    // Stop loading slightly after navigation or let login page handle it, but for safety stop here
+    // However, since we navigate immediately, let's keep it spinning until the new page mounts or short delay ??
+    // Actually, simply stopping it here is fine.
+    uiStore.stopLoading();
   }
 };
 </script>
@@ -201,7 +208,7 @@ const handleLogout = async () => {
 }
 
 .topbar {
-  z-index: 100;
+  z-index: 1060; /* Higher than backdrop */
   height: 60px;
   position: sticky;
   top: 0;
@@ -267,8 +274,8 @@ const handleLogout = async () => {
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 1055;
-  /* Below dropdown but above content */
+  z-index: 1050;
+  /* Lower than topbar (1060) but above content */
   background: transparent;
 }
 </style>

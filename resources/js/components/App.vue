@@ -1,7 +1,12 @@
 <template>
-  <router-view></router-view>
+  <LoadingSpinner />
+  <router-view v-slot="{ Component }">
+    <transition name="fade" mode="out-in">
+      <component :is="Component" />
+    </transition>
+  </router-view>
 </template>
 
 <script setup>
-// Main app component
+import LoadingSpinner from './LoadingSpinner.vue';
 </script>
