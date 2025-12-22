@@ -23,6 +23,20 @@ if (token) {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 }
 
+// Global Axios Interceptor for 401s
+axios.interceptors.response.use(
+    response => response,
+    error => {
+        if (error.response && error.response.status === 401) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            delete axios.defaults.headers.common['Authorization'];
+            router.push('/login');
+        }
+        return Promise.reject(error);
+    }
+);
+
 app.use(pinia);
 app.use(router);
 
