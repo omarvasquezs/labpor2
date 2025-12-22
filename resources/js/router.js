@@ -26,6 +26,11 @@ const routes = [
         component: () => import('@/pages/CreateSolicitudPage.vue')
     },
     {
+        path: '/solicitudes/:id/edit',
+        name: 'solicitudes.edit',
+        component: () => import('@/pages/CreateSolicitudPage.vue')
+    },
+    {
         path: '/ordenes',
         name: 'ordenes',
         component: () => import('@/pages/OrdenesPage.vue')
@@ -33,6 +38,11 @@ const routes = [
     {
         path: '/ordenes/create',
         name: 'ordenes.create',
+        component: () => import('@/pages/CreateOrdenPage.vue')
+    },
+    {
+        path: '/ordenes/:id/edit',
+        name: 'ordenes.edit',
         component: () => import('@/pages/CreateOrdenPage.vue')
     },
     {
@@ -46,6 +56,11 @@ const routes = [
         component: () => import('@/pages/CreateProduccionPage.vue')
     },
     {
+        path: '/produccion/:id/edit',
+        name: 'produccion.edit',
+        component: () => import('@/pages/CreateProduccionPage.vue')
+    },
+    {
         path: '/etapas',
         name: 'etapas',
         component: () => import('@/pages/EtapasPage.vue')
@@ -53,6 +68,11 @@ const routes = [
     {
         path: '/etapas/create',
         name: 'etapas.create',
+        component: () => import('@/pages/CreateEtapaPage.vue')
+    },
+    {
+        path: '/etapas/:id/edit',
+        name: 'etapas.edit',
         component: () => import('@/pages/CreateEtapaPage.vue')
     },
     {
@@ -64,7 +84,12 @@ const routes = [
         path: '/usuarios/create',
         name: 'usuarios.create',
         component: () => import('@/pages/CreateUsuarioPage.vue')
-    }
+    },
+    {
+        path: '/usuarios/:id/edit',
+        name: 'usuarios.edit',
+        component: () => import('@/pages/CreateUsuarioPage.vue')
+    },
 ];
 
 const router = createRouter({

@@ -45,7 +45,9 @@
                   <i v-else class="bi bi-x-circle text-danger fs-5"></i>
                 </td>
                 <td class="text-end">
-                  <a href="#" class="text-warning text-decoration-none"><i class="bi bi-pencil-square"></i> Editar</a>
+                  <router-link :to="`/etapas/${item.id}/edit`" class="text-warning text-decoration-none me-2">
+                    <i class="bi bi-pencil-square"></i> Editar
+                  </router-link>
                 </td>
               </tr>
             </tbody>

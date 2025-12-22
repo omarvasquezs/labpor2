@@ -42,8 +42,9 @@
                   </span>
                 </td>
                 <td class="text-end">
-                  <a href="#" class="text-warning text-decoration-none me-2"><i class="bi bi-pencil-square"></i>
-                    Editar</a>
+                  <router-link :to="`/usuarios/${item.id}/edit`" class="text-warning text-decoration-none me-2">
+                    <i class="bi bi-pencil-square"></i> Editar
+                  </router-link>
                   <a href="#" class="text-warning text-decoration-none"><i class="bi bi-key"></i> Cambiar Contraseña</a>
                 </td>
               </tr>

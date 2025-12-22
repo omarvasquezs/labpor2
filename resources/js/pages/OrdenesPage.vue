@@ -46,7 +46,10 @@
                 </td>
                 <td>{{ item.fecha_entrega }}</td>
                 <td class="text-end">
-                  <a href="#" class="text-warning text-decoration-none"><i class="bi bi-pencil-square"></i> Editar</a>
+                  <router-link :to="`/ordenes/${item.id}/edit`" class="text-warning text-decoration-none me-2">
+                    <i class="bi bi-pencil-square"></i> Editar
+                  </router-link>
+                  <a href="#" class="text-danger text-decoration-none"><i class="bi bi-trash"></i></a>
                 </td>
               </tr>
             </tbody>
