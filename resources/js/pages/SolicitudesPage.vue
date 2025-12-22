@@ -38,17 +38,18 @@
             <tbody>
               <tr v-for="item in solicitudes" :key="item.id">
                 <td><input type="checkbox" class="form-check-input me-2"> {{ item.id }}</td>
-                <td>{{ item.titulo }}</td>
-                <td>{{ item.cliente }}</td>
+                <td>{{ item.orden ? `${item.orden.codigo} - ${item.orden.producto}` : item.titulo }}</td>
+                <td>{{ item.orden ? item.orden.cliente : item.cliente }}</td>
                 <td>{{ item.designer ? item.designer.name : '-' }}</td>
                 <td>
                   <span class="badge bg-light text-dark border">{{ item.estado }}</span>
                 </td>
                 <td>{{ item.fecha_entrega }}</td>
                 <td class="text-end">
-                  <a href="#" class="text-warning text-decoration-none me-3"><i class="bi bi-pencil-square"></i>
-                    Editar</a>
-                  <a href="#" class="text-warning text-decoration-none"><i class="bi bi-images"></i> Ver Artes</a>
+                  <router-link :to="`/solicitudes/${item.id}/edit`" class="text-warning text-decoration-none me-2">
+                    <i class="bi bi-pencil-square"></i> Editar
+                  </router-link>
+                  <a href="#" class="text-danger text-decoration-none"><i class="bi bi-trash"></i></a>
                 </td>
               </tr>
             </tbody>

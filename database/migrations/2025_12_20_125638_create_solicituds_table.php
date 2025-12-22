@@ -13,15 +13,21 @@ return new class extends Migration
     {
         Schema::create('solicitudes', function (Blueprint $table) {
             $table->id();
-            $table->string('titulo');
-            $table->string('cliente');
-            $table->string('tipo_trabajo');
+            $table->foreignId('orden_id')->constrained('ordenes')->onDelete('cascade');
             $table->foreignId('designer_id')->nullable()->constrained('users');
-            $table->string('estado')->default('pendiente'); // pendiente, en_progreso, revision, aprobado, rechazado
-            $table->date('fecha_solicitud');
+            $table->string('estado')->default('pendiente');
+            $table->date('fecha_inicio')->nullable(); // "Iniciado"
+            $table->date('fecha_aprobacion')->nullable(); // "Aprobado"
+            $table->string('archivo_path')->nullable();
+            
+            // Legacy/Optional fields kept nullable for safety or specific use cases
+            $table->string('titulo')->nullable(); 
+            $table->string('cliente')->nullable(); 
+            $table->string('tipo_trabajo')->nullable();
+            $table->date('fecha_solicitud')->default(now()); // Backend default
             $table->date('fecha_entrega')->nullable();
             $table->string('prioridad')->nullable();
-            $table->string('archivo_path')->nullable();
+
             $table->timestamps();
         });
     }

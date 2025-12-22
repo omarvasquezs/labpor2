@@ -9,16 +9,24 @@ class Solicitud extends Model
     protected $table = 'solicitudes';
 
     protected $fillable = [
+        'orden_id',
+        'designer_id',
+        'estado',
+        'fecha_inicio',
+        'fecha_aprobacion',
+        'archivo_path',
         'titulo',
         'cliente',
         'tipo_trabajo',
-        'designer_id',
-        'estado',
         'fecha_solicitud',
         'fecha_entrega',
         'prioridad',
-        'archivo_path',
     ];
+
+    public function orden()
+    {
+        return $this->belongsTo(Orden::class);
+    }
 
     public function designer()
     {
